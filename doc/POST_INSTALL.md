@@ -1,7 +1,3 @@
-This is a dummy disclaimer to display after the install
+Pinry is available at <https://__DOMAIN__>.
 
-The app url is <https://__DOMAIN____PATH__>
-
-The app install dir is `__INSTALL_DIR__`
-
-The app id is `__ID__`
+Log in with the username `__ADMIN__` and the password you chose during installation. This account is a Pinry account, independent from your YunoHost account.

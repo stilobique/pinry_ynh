@@ -1,8 +1,7 @@
 #!/bin/bash
 
-## this script is only run if actual change to domain/path is detected, if you're here either $domain or $path changed
-## new location is available via $domain and $path (or $new_domain and $new_path variables if you want to be explicit)
-## old values are available via, you guessed it, $old_domain and $old_path
+## Pinry requires a full domain: only the domain can change here.
+## New location is available via $domain, old one via $old_domain.
 
 #=================================================
 # IMPORT GENERIC HELPERS
@@ -23,21 +22,22 @@ ynh_systemctl --service="$app" --action="stop"
 #=================================================
 ynh_script_progression "Updating NGINX web server configuration..."
 
-# this will most likely adjust NGINX config correctly
 ynh_config_change_url_nginx
 
 #=================================================
 # SPECIFIC MODIFICATIONS
 #=================================================
+ynh_script_progression "Updating $app's configuration files..."
 
-## do any changes to files that reference specific installation domain/path, i.e. regenerate configs etc
+# ALLOWED_HOSTS contains the domain
+_pinry_add_config
 
 #=================================================
 # START SYSTEMD SERVICE
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."
 
-ynh_systemctl --service="$app" --action="start"
+ynh_systemctl --service="$app" --action="start" --wait_until="Booting worker" --log_path="/var/log/$app/$app.log"
 
 #=================================================
 # END OF SCRIPT

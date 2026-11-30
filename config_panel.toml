@@ -1,0 +1,24 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/config_panel.v1.schema.json
+
+version = "1.0"
+
+[main]
+name.en = "Pinry configuration"
+name.fr = "Configuration de Pinry"
+services = ["__APP__"]
+
+    [main.access]
+    name.en = "Access"
+    name.fr = "Accès"
+
+        [main.access.public]
+        ask.en = "Anonymous visitors can browse the pins"
+        ask.fr = "Les visiteurs anonymes peuvent parcourir les épingles"
+        help.en = "If disabled, people must log in to Pinry to see anything. Access to the app is also governed by YunoHost permissions."
+        help.fr = "Si désactivé, il faut se connecter à Pinry pour voir quoi que ce soit. L'accès à l'app dépend aussi des permissions YunoHost."
+        type = "boolean"
+
+        [main.access.allow_registration]
+        ask.en = "Allow people to create their own Pinry account"
+        ask.fr = "Autoriser la création libre de comptes Pinry"
+        type = "boolean"
