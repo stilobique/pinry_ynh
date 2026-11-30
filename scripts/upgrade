@@ -77,6 +77,8 @@ yunohost service add "$app" --description="Pinry tiling image board" --log="/var
 
 ynh_config_add_logrotate
 
+_pinry_set_logo
+
 #=================================================
 # START SYSTEMD SERVICE
 #=================================================

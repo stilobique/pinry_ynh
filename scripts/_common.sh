@@ -89,6 +89,18 @@ _pinry_add_config() {
     chown "$app:$app" "$install_dir/pinry/settings/yunohost.py"
 }
 
+# Use Pinry's logo for the portal tile, as the app is not in YunoHost's catalog.
+# A logo already set by the admin is kept, unless --force is given.
+_pinry_set_logo() {
+    local logo="$install_dir/pinry-spa/public/favicon.png"
+    [ -f "$logo" ] || return 0
+    if [ "${1:-}" != "--force" ] \
+        && yunohost user permission info "$app.main" --output-as json | grep -q '"logo_hash": *"[^"]'; then
+        return 0
+    fi
+    yunohost user permission update "$app.main" --logo "$logo"
+}
+
 # Apply database migrations and collect static files
 _pinry_setup_django() {
     mkdir -p "$data_dir/media" "/var/log/$app"

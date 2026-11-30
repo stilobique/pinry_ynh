@@ -23,7 +23,7 @@ Pinry is a self-hosted, open-source tiling image board for people who want to sa
 - Multiple users, public or private browsing
 - REST API with token authentication
 
-**Shipped version:** 2.1.15~ynh1
+**Shipped version:** 2.1.15~ynh2
 
 ## Documentation and resources
 
