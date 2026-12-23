@@ -5,13 +5,14 @@ from .base import *  # noqa: F401,F403
 SECRET_KEY = "__SECRET_KEY__"
 
 DEBUG = False
-TEMPLATE_DEBUG = False
 
 ALLOWED_HOSTS = ["__DOMAIN__", "127.0.0.1", "localhost"]
 
 # Pinry runs behind NGINX, which terminates HTTPS
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = True
+# Django 4+ checks the Origin header of POST requests (login, new pins)
+CSRF_TRUSTED_ORIGINS = ["https://__DOMAIN__"]
 CSRF_COOKIE_SECURE = True
 
 DATABASES = {

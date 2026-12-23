@@ -23,7 +23,7 @@ Pinry est un tableau d'images en mosaïque, libre et auto-hébergé, pour sauveg
 - Plusieurs utilisateurs, navigation publique ou privée
 - API REST avec authentification par jeton
 
-**Version incluse :** 2.1.15~ynh1
+**Version incluse :** 2.2.1~ynh1
 
 ## Documentations et ressources
 

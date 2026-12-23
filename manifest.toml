@@ -7,7 +7,7 @@ name = "Pinry"
 description.en = "Tiling image board to save, tag and share images, videos and webpages"
 description.fr = "Tableau d'images en mosaïque pour sauvegarder, étiqueter et partager images, vidéos et pages web"
 
-version = "2.1.15~ynh1"
+version = "2.2.1~ynh1"
 
 maintainers = ["stilobique"]
 
@@ -20,7 +20,7 @@ code = "https://github.com/pinry/pinry"
 [integration]
 yunohost = ">= 12.1.17"
 helpers_version = "2.1"
-# Python 3.9 interpreter and wheels (Pillow, psycopg2-binary) are only available for these
+# Python 3.12 interpreter (uv) and wheels (Pillow, psycopg2-binary) are only available for these
 architectures = ["amd64", "arm64"]
 multi_instance = true
 ldap = false
@@ -65,12 +65,12 @@ ram.runtime = "250M"
     [resources.sources]
 
     [resources.sources.main]
-    url = "https://github.com/pinry/pinry/archive/refs/tags/v2.1.15.tar.gz"
-    sha256 = "51ae17a80404a0dca06a139909e8882359b68db73b40c245f059fef9e247e098"
+    url = "https://github.com/pinry/pinry/archive/refs/tags/v2.2.1.tar.gz"
+    sha256 = "e63ca84ce04f13d6abdbbe4238df99ea656fd292f6907dc35960d300ea86962a"
     autoupdate.strategy = "latest_github_tag"
 
-    # uv is used to fetch the Python 3.9 interpreter Pinry is pinned to
-    # (Django 2.2 / psycopg2-binary 2.8.6 do not support the Debian system Python)
+    # uv is used to fetch the Python 3.12 interpreter Pinry is tested with upstream
+    # (Debian 12 ships 3.11, Debian 13 ships 3.13: pinning avoids depending on the system Python)
     [resources.sources.uv]
     amd64.url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
     amd64.sha256 = "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"

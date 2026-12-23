@@ -8,9 +8,9 @@
 nodejs_version="18"
 pnpm_version="9"
 
-# Pinry pins Django 2.2 / psycopg2-binary 2.8.6 / Pillow 9.1, tested upstream on Python 3.9.
-# Debian's Python is too recent, so uv provides a standalone 3.9 interpreter.
-python_version="3.9"
+# Since v2.2.1 Pinry runs on Django 5.2 LTS / Pillow 11 and needs Python 3.10+; upstream ships Python 3.12.
+# uv provides that standalone interpreter, independently of the Debian version.
+python_version="3.12"
 
 # Convert a YunoHost boolean setting (1/0, true/false, yes/no) to a Python literal
 _pinry_py_bool() {
@@ -43,7 +43,7 @@ _pinry_manage() {
     )
 }
 
-# Download Python 3.9 with uv and install the pinned upstream requirements in a venv
+# Download Python $python_version with uv and install the pinned upstream requirements in a venv
 _pinry_build_backend() {
     ynh_setup_source --dest_dir="$install_dir/uv" --source_id="uv"
 
